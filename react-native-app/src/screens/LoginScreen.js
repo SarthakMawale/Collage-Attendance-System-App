@@ -24,7 +24,7 @@ export function LoginScreen() {
     <ScrollView contentContainerStyle={styles.page} keyboardShouldPersistTaps="handled">
       <View style={styles.brand}>
         <View style={styles.logo}><Text style={{ fontSize: 29 }}>🎓</Text></View>
-        <Text style={styles.brandName}>Campus<span> Attendance</span></Text>
+        <Text style={styles.brandName}>Campus Attendance</Text>
         <Text style={styles.subtitle}>A smarter way to stay connected to your campus.</Text>
       </View>
       <Card style={styles.form}>
