@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "Campus Attendance",
+    "slug": "campus-attendance",
+    "scheme": "campusattendance",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "android": { "package": "com.sarthakmawale.campusattendance" },
+    "ios": { "bundleIdentifier": "com.sarthakmawale.campusattendance" },
+    "plugins": [
+      ["expo-camera", { "cameraPermission": "Allow Campus Attendance to scan student QR codes." }],
+      "expo-secure-store"
+    ]
+  }
+}
