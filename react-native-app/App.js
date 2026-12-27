@@ -1,7 +1,7 @@
 import React from 'react';
+import { StatusBar } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { StatusBar } from 'expo-status-bar';
 import { AuthProvider, useAuth } from './src/context/AuthContext';
 import { LoginScreen } from './src/screens/LoginScreen';
 import { HomeScreen } from './src/screens/HomeScreen';
@@ -19,7 +19,7 @@ function RootNavigator() {
   if (bootstrapping) return null;
   return (
     <NavigationContainer>
-      <StatusBar style="dark" />
+      <StatusBar barStyle="dark-content" backgroundColor={theme.bg} />
       <Stack.Navigator screenOptions={{
         headerStyle: { backgroundColor: theme.bg },
         headerShadowVisible: false,
