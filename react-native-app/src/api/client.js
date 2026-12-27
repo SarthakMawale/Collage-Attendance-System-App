@@ -1,9 +1,19 @@
 import axios from 'axios';
-import * as SecureStore from 'expo-secure-store';
+import * as Keychain from 'react-native-keychain';
 
-// Set EXPO_PUBLIC_API_URL to the deployed backend origin (no trailing slash).
-// Example: https://your-api.example.com
-export const API_BASE_URL = process.env.EXPO_PUBLIC_API_URL || 'http://localhost:4000';
+// Set API_BASE_URL to your deployed backend origin. Keep JWT secrets on the server only.
+export const API_BASE_URL = 'https://your-existing-attendance-api.example.com';
+
+export async function saveToken(token) {
+  await Keychain.setGenericPassword('attendance', token, { service: 'attendance_token' });
+}
+export async function readToken() {
+  const credentials = await Keychain.getGenericPassword({ service: 'attendance_token' });
+  return credentials ? credentials.password : null;
+}
+export async function clearToken() {
+  await Keychain.resetGenericPassword({ service: 'attendance_token' });
+}
 
 export const api = axios.create({
   baseURL: API_BASE_URL,
@@ -12,7 +22,7 @@ export const api = axios.create({
 });
 
 api.interceptors.request.use(async config => {
-  const token = await SecureStore.getItemAsync('attendance_token');
+  const token = await readToken();
   if (token) config.headers.Authorization = `Bearer ${token}`;
   return config;
 });
@@ -20,9 +30,7 @@ api.interceptors.request.use(async config => {
 api.interceptors.response.use(
   response => response,
   async error => {
-    if (error.response?.status === 401) {
-      await SecureStore.deleteItemAsync('attendance_token');
-    }
+    if (error.response?.status === 401) await clearToken();
     return Promise.reject(error);
   }
 );
